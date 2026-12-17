@@ -112,13 +112,16 @@
 
 .hero-glow {
   position: absolute;
-  top: -120px;
-  right: -100px;
-  width: 680px;
-  height: 680px;
-  background: radial-gradient(circle, rgba(30, 242, 155, 0.22) 0%, rgba(16, 185, 116, 0.06) 45%, transparent 70%);
+  top: -140px;
+  right: -120px;
+  width: 720px;
+  height: 720px;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(0, 229, 255, 0.24), transparent 50%),
+    radial-gradient(circle at 65% 60%, rgba(139, 92, 246, 0.22), transparent 55%),
+    radial-gradient(circle, rgba(30, 242, 155, 0.24) 0%, transparent 68%);
   pointer-events: none;
-  filter: blur(20px);
+  filter: blur(28px);
 }
 
 .hero-grid {
@@ -257,6 +260,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 900px;
 }
 
 .orbit-ring {
@@ -264,35 +268,42 @@
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
   pointer-events: none;
+  transform-style: preserve-3d;
 }
 
 .orbit-ring-1 {
-  width: 220px;
-  height: 220px;
-  border-color: rgba(30, 242, 155, 0.25);
+  width: 230px;
+  height: 230px;
+  border-color: rgba(30, 242, 155, 0.45);
+  box-shadow: 0 0 28px rgba(30, 242, 155, 0.16);
+  transform: rotateX(58deg) rotateZ(12deg);
 }
 
 .orbit-ring-2 {
-  width: 360px;
-  height: 360px;
+  width: 390px;
+  height: 390px;
+  border-color: rgba(0, 229, 255, 0.35);
+  box-shadow: 0 0 36px rgba(0, 229, 255, 0.12);
+  transform: rotateX(62deg) rotateY(-14deg);
 }
 
 .orbit-ring-3 {
-  width: 520px;
-  height: 520px;
+  width: 550px;
+  height: 550px;
   border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(139, 92, 246, 0.35);
+  transform: rotateX(65deg) rotateY(10deg);
 }
 
 .orbit-core {
   position: relative;
   z-index: 3;
-  width: 108px;
-  height: 108px;
+  width: 116px;
+  height: 116px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(30, 242, 155, 0.28), rgba(11, 16, 14, 0.95));
-  border: 1px solid var(--accent-border);
-  box-shadow: 0 0 50px rgba(30, 242, 155, 0.28);
+  background: radial-gradient(circle at 30% 30%, rgba(0, 229, 255, 0.3), rgba(139, 92, 246, 0.2) 55%, rgba(11, 16, 14, 0.96));
+  border: 1px solid rgba(30, 242, 155, 0.5);
+  box-shadow: 0 0 60px rgba(30, 242, 155, 0.32), 0 0 90px rgba(139, 92, 246, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;

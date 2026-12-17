@@ -77,6 +77,25 @@ function initQuoteForm() {
   });
 }
 
+function initHeroTilt() {
+  const mockup = document.querySelector('.hero-mockup');
+  if (!mockup) return;
+
+  mockup.addEventListener('mousemove', (e) => {
+    if (window.innerWidth <= 1024) return;
+    const rect = mockup.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotY = (-5 + x * 12).toFixed(2);
+    const rotX = (2 - y * 10).toFixed(2);
+    mockup.style.transform = `perspective(1000px) rotateY(${rotY}deg) rotateX(${rotX}deg) translateY(-4px)`;
+  });
+
+  mockup.addEventListener('mouseleave', () => {
+    mockup.style.transform = '';
+  });
+}
+
 function initYear() {
   const yearEl = document.getElementById('year');
   if (yearEl) {
@@ -90,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initServicesDock();
   initProjects();
   initReveal();
+  initHeroTilt();
   initQuoteForm();
   initYear();
 });

@@ -1,7 +1,8 @@
 /* ==========================================================================
-   macOS-Style Services Dock
-   - Mouse X position smoothly scrolls the horizontal dock track
-   - Proximity magnification scales cards near the cursor
+   macOS-Style 3D Services Dock
+   - Mouse movement across the dock smoothly scrolls horizontally
+   - Mouse wheel over the dock also scrolls horizontally
+   - 3D CoverFlow tilt + proximity magnification near the cursor
    - Click / Enter / Space opens service deliverables
    ========================================================================== */
 
@@ -36,7 +37,6 @@ export function initServicesDock() {
   const detail = document.getElementById('dock-detail');
   if (!viewport || !track || !detail) return;
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let activeId = SERVICES[0].id;
   const cardEls = [];
 
@@ -134,6 +134,14 @@ export function initServicesDock() {
 
   setActive(activeId);
 
+  // Start centered so cards on both sides are visible
+  requestAnimationFrame(() => {
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    viewport.scrollLeft = maxScroll * 0.35;
+    currentScroll = viewport.scrollLeft;
+    targetScroll = viewport.scrollLeft;
+  });
+
   // Keyboard navigation inside dock
   viewport.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -146,13 +154,11 @@ export function initServicesDock() {
     cardEls[nextIdx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   });
 
-  if (prefersReduced) return;
-
-  // Mouse-driven horizontal scroll + macOS proximity magnification
+  // Mouse-driven horizontal scroll + 3D macOS proximity magnification
   let pointerActive = false;
   let pointerClientX = 0;
-  let targetScroll = viewport.scrollLeft;
-  let currentScroll = viewport.scrollLeft;
+  let targetScroll = 0;
+  let currentScroll = 0;
   let rafRunning = false;
 
   function updateMagnification() {
@@ -163,15 +169,17 @@ export function initServicesDock() {
       return;
     }
 
-    const maxDist = 300;
+    const maxDist = 340;
     cardEls.forEach((card) => {
       const rect = card.getBoundingClientRect();
       const center = rect.left + rect.width / 2;
-      const dist = Math.abs(pointerClientX - center);
+      const delta = pointerClientX - center;
+      const dist = Math.abs(delta);
       const influence = Math.max(0, 1 - dist / maxDist);
-      const scale = 1 + influence * 0.14;
-      const lift = influence * -10;
-      card.style.transform = `translateY(${lift.toFixed(2)}px) scale(${scale.toFixed(3)})`;
+      const scale = 1 + influence * 0.15;
+      const lift = influence * -12;
+      const rotY = Math.max(-10, Math.min(10, (delta / maxDist) * 10));
+      card.style.transform = `translateY(${lift.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
     });
   }
 
@@ -180,12 +188,11 @@ export function initServicesDock() {
     if (pointerActive && maxScroll > 0 && window.innerWidth > 768) {
       const vpRect = viewport.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (pointerClientX - vpRect.left) / vpRect.width));
-      // Add deadzone edges so outer cards are easy to reach
-      const mapped = Math.max(0, Math.min(1, (ratio - 0.12) / 0.76));
+      const mapped = Math.max(0, Math.min(1, (ratio - 0.1) / 0.8));
       targetScroll = mapped * maxScroll;
     }
 
-    currentScroll += (targetScroll - currentScroll) * 0.1;
+    currentScroll += (targetScroll - currentScroll) * 0.12;
     viewport.scrollLeft = currentScroll;
 
     updateMagnification();
@@ -204,22 +211,33 @@ export function initServicesDock() {
     }
   }
 
-  viewport.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+  viewport.addEventListener('mousemove', (e) => {
     pointerActive = true;
     pointerClientX = e.clientX;
     startTick();
   });
 
-  viewport.addEventListener('pointerleave', () => {
+  viewport.addEventListener('mouseleave', () => {
     pointerActive = false;
     cardEls.forEach((card) => {
       card.style.transform = '';
     });
   });
 
+  // Also allow mouse wheel vertical scroll to glide the dock horizontally
+  viewport.addEventListener('wheel', (e) => {
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    if (maxScroll <= 0) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      pointerActive = false;
+      targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY * 1.4));
+      startTick();
+    }
+  }, { passive: false });
+
   viewport.addEventListener('scroll', () => {
-    if (!pointerActive) {
+    if (!pointerActive && !rafRunning) {
       currentScroll = viewport.scrollLeft;
       targetScroll = viewport.scrollLeft;
     }

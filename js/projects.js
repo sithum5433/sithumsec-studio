@@ -20,7 +20,7 @@ function createProjectCard(project) {
 
   const status = document.createElement('span');
   status.className = 'mono';
-  status.textContent = project.liveUrl ? '● LIVE' : '● REPO';
+  status.textContent = '● GITHUB';
 
   top.append(cat, status);
 
@@ -57,18 +57,8 @@ function createProjectCard(project) {
     repoLink.href = project.repoUrl;
     repoLink.target = '_blank';
     repoLink.rel = 'noopener noreferrer';
-    repoLink.textContent = 'GitHub';
+    repoLink.textContent = 'View on GitHub';
     actions.appendChild(repoLink);
-  }
-
-  if (project.liveUrl) {
-    const liveLink = document.createElement('a');
-    liveLink.className = 'btn btn-primary btn-sm';
-    liveLink.href = project.liveUrl;
-    liveLink.target = '_blank';
-    liveLink.rel = 'noopener noreferrer';
-    liveLink.textContent = 'Live Demo';
-    actions.appendChild(liveLink);
   }
 
   body.append(title, desc, tags, actions);
