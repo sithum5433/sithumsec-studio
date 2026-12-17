@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SithumSec — Secure POS, Websites &amp; Web Apps by Sithum Sanjana</title>
+  <meta name="description" content="Security-first POS systems, business websites, custom web applications, and penetration testing built by Sithum Sanjana — Software Engineer &amp; Cyber Security specialist in Sri Lanka.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#060908">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SithumSec — Security-First Software, POS &amp; Web Studio">
+  <meta property="og:description" content="Custom POS systems, websites, and full-stack web apps engineered with RBAC, MFA, OWASP Top 10 testing, and hardened Linux deployments.">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/dock.css">
+
+  <script type="module" src="./js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="SithumSec Home">
+        <img src="./assets/img/logo.svg" alt="" class="brand-mark" width="34" height="34">
+        <span>
+          SithumSec
+          <span class="brand-sub">SECURE SOFTWARE STUDIO</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Get a Quote</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="hero-matrix" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Security-First Software &amp; POS Studio
+          </span>
+
+          <h1 class="hero-title">
+            Secure <span class="text-accent">POS, Websites</span> &amp; Web Apps — Built to Resist Attacks.
+          </h1>
+
+          <p class="hero-desc">
+            I’m <strong>Sithum Sanjana</strong> — a Full-Stack Software Engineer and Cyber Security specialist. Every system I ship is architected with RBAC, MFA, audit logging, and OWASP Top 10 verification from day one.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Request a Quote</a>
+            <a href="#projects" class="btn btn-secondary">Explore GitHub Projects</a>
+          </div>
+
+          <div class="hero-trust">
+            <span><i class="dot" aria-hidden="true"></i>TryHackMe Jr. Pentester</span>
+            <span><i class="dot" aria-hidden="true"></i>SLIIT CodeFest CTF Lead</span>
+            <span><i class="dot" aria-hidden="true"></i>Production POS &amp; Azure Deploys</span>
+          </div>
+        </div>
+
+        <div class="hero-mockup" aria-label="Live Security Telemetry Preview">
+          <div class="mockup-bar">
+            <div class="mockup-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mockup-title">sithumsec-audit ~ zsh</span>
+            <span class="badge">VERIFIED</span>
+          </div>
+
+          <div class="mockup-body">
+            <div class="terminal-box" id="hero-terminal">
+              <div><span class="terminal-cmd">$</span> ./sithumsec-verify --target prod-pos-api</div>
+              <div>[+] Checking CSP &amp; security headers... <span class="terminal-ok">PASS</span></div>
+              <div>[+] Verifying RBAC &amp; TOTP MFA gates... <span class="terminal-ok">ENFORCED</span></div>
+              <div>[+] Running SQLi / Auth Bypass suite... <span class="terminal-ok">0 VULNS</span></div>
+              <div>[+] Caddy TLS + UFW + Off-site Backup... <span class="terminal-ok">ACTIVE</span></div>
+            </div>
+
+            <div class="mockup-metrics">
+              <div class="metric-card">
+                <div class="metric-label">AUTH &amp; ACCESS</div>
+                <div class="metric-value">RBAC + MFA</div>
+                <div class="metric-sub">Scrypt + TOTP</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">SECURITY GATE</div>
+                <div class="metric-value">OWASP Top 10</div>
+                <div class="metric-sub">Pre-Deploy Tested</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Strip -->
+    <section class="tech-strip" aria-label="Core Technologies">
+      <div class="container">
+        <p class="tech-strip-label">Engineered &amp; Hardened With Production-Grade Tools</p>
+        <div class="tech-grid">
+          <div class="tech-cell">Node.js &amp; Express</div>
+          <div class="tech-cell">Java Spring Boot</div>
+          <div class="tech-cell">React &amp; TypeScript</div>
+          <div class="tech-cell">PostgreSQL &amp; SQLite</div>
+          <div class="tech-cell">Python &amp; FastAPI</div>
+          <div class="tech-cell">Docker &amp; Azure VM</div>
+          <div class="tech-cell">Caddy HTTPS &amp; UFW</div>
+          <div class="tech-cell">Burp Suite &amp; Kali</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- macOS-Style Services Dock -->
+    <section class="section dock-section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Services</span>
+          <h2 class="section-title">Software &amp; Security Services</h2>
+          <p class="section-subtitle">
+            Move your cursor left and right across the dock below to scroll and inspect each service — just like macOS. Click any card to view deliverables.
+          </p>
+        </div>
+
+        <p class="dock-hint" aria-hidden="true">← Move mouse across the dock to scroll &amp; magnify • Click a service for details →</p>
+      </div>
+
+      <div class="dock-viewport" id="dock-viewport" tabindex="0" aria-label="Interactive Services Dock">
+        <div class="dock-track" id="dock-track"></div>
+      </div>
+
+      <div class="container">
+        <div class="dock-detail" id="dock-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Security-First Architecture -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Security-First Engineering</span>
+          <h2 class="section-title">Built by a Penetration Tester, Not Just a Coder</h2>
+          <p class="section-subtitle">
+            Most agencies bolt on security at the end — or skip it completely. Every POS, website, and web app I deliver ships with defense-in-depth baked in.
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <article class="sec-card reveal">
+            <div class="sec-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Server-Side RBAC &amp; MFA</h3>
+            <p>Strict role-based access control, scrypt password hashing, and TOTP multi-factor authentication for admin &amp; leadership accounts.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <div class="sec-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>OWASP Top 10 Hardening</h3>
+            <p>Parameterized queries, strict CSP headers, rate limiting, CSRF protection, and HMAC-SHA256 request signing for APIs.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <div class="sec-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Full Audit Logging</h3>
+            <p>Tamper-evident activity trails with automatic log redaction of sensitive tokens so you always know who changed what.</p>
+          </article>
+
+          <article class="sec-card reveal">
+            <div class="sec-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Gated CI/CD &amp; Backups</h3>
+            <p>GitHub Actions security &amp; QA regression gates on every push, plus encrypted off-site backups and automatic rollback.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>GitHub &amp; Live Work</span>
+          <h2 class="section-title">Featured Software &amp; Security Projects</h2>
+          <p class="section-subtitle">
+            Real production POS systems, enterprise portals, and self-built offensive &amp; defensive cyber security tools.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
+          <button type="button" class="filter-tab" data-filter="software" role="tab" aria-selected="false">Software &amp; POS</button>
+          <button type="button" class="filter-tab" data-filter="security" role="tab" aria-selected="false">Cyber Security Tools</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tech Orbit Section -->
+    <section class="section orbit-section" aria-label="Integrated Security Ecosystem">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Ecosystem</span>
+          <h2 class="section-title">Security That Wraps Every Layer</h2>
+          <p class="section-subtitle">
+            From frontend CSP and backend APIs to Linux firewalls and automated CI/CD — every layer is engineered to work together.
+          </p>
+        </div>
+
+        <div class="orbit-stage reveal">
+          <div class="orbit-ring orbit-ring-1" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-3" aria-hidden="true"></div>
+
+          <div class="orbit-nodes" aria-hidden="true">
+            <div class="orbit-side">
+              <div class="orbit-node">RBAC</div>
+              <div class="orbit-node">MFA</div>
+              <div class="orbit-node">CSP</div>
+            </div>
+            <div class="orbit-side">
+              <div class="orbit-node">UFW</div>
+              <div class="orbit-node">TLS</div>
+              <div class="orbit-node">CI/CD</div>
+            </div>
+          </div>
+
+          <div class="orbit-core">
+            <img src="./assets/img/logo.svg" alt="SithumSec Core" width="38" height="38">
+            <span>ZERO-TRUST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process & Stats -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Workflow</span>
+          <h2 class="section-title">How Your Project Ships</h2>
+          <p class="section-subtitle">
+            A transparent 6-step engineering and security lifecycle from first requirement to hardened production launch.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <div class="process-num">01 / DISCOVER</div>
+            <h3>Requirements</h3>
+            <p>Map business workflows, POS/user roles, and compliance needs.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-num">02 / DESIGN</div>
+            <h3>Threat Model</h3>
+            <p>Architect database schemas, RBAC boundaries, and clean UI.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-num">03 / BUILD</div>
+            <h3>Secure Code</h3>
+            <p>Develop full-stack features with input validation and audit logs.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-num">04 / VERIFY</div>
+            <h3>Pentest &amp; QA</h3>
+            <p>Test against OWASP Top 10, SQLi, auth bypass, and edge cases.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-num">05 / DEPLOY</div>
+            <h3>Hardened Host</h3>
+            <p>Ship to GitHub Pages, Azure, or Linux VPS behind Caddy HTTPS.</p>
+          </div>
+          <div class="process-step reveal">
+            <div class="process-num">06 / PROTECT</div>
+            <h3>Backups &amp; Care</h3>
+            <p>Automated backups, health checks, and ongoing maintenance.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-num" data-count="11" data-suffix="+">11+</div>
+            <div class="stat-label">Production &amp; Security Projects</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" data-count="64" data-suffix="+">64+</div>
+            <div class="stat-label">TryHackMe Modules Documented</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" data-count="73" data-suffix="">73</div>
+            <div class="stat-label">Interactive Lab Walkthroughs</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-num" data-count="100" data-suffix="%">100%</div>
+            <div class="stat-label">Security-Reviewed Deliveries</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages / Pricing -->
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Packages</span>
+          <h2 class="section-title">Tailored Solutions for Every Business</h2>
+          <p class="section-subtitle">
+            Every project is scoped to your exact workflows and security requirements. Reach out for a clear, no-obligation quote.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <span class="price-tier">Starter</span>
+            <h3>Business Website</h3>
+            <div class="price-quote">Contact for Quote</div>
+            <ul class="price-list">
+              <li>Custom responsive dark or brand UI</li>
+              <li>Strict CSP &amp; hardened static hosting</li>
+              <li>SEO, Open Graph &amp; fast load times</li>
+              <li>Contact / WhatsApp lead integration</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Request Quote</a>
+          </article>
+
+          <article class="price-card is-featured reveal">
+            <span class="price-tier">Most Popular</span>
+            <h3>Business POS System</h3>
+            <div class="price-quote">Contact for Quote</div>
+            <ul class="price-list">
+              <li>Sales, billing &amp; live inventory tracking</li>
+              <li>Role-based Cashier &amp; Admin access</li>
+              <li>Daily sales reports &amp; CSV/PDF exports</li>
+              <li>Audit logging &amp; encrypted backups</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Request Quote</a>
+          </article>
+
+          <article class="price-card reveal">
+            <span class="price-tier">Enterprise</span>
+            <h3>Custom Web App</h3>
+            <div class="price-quote">Contact for Quote</div>
+            <ul class="price-list">
+              <li>Multi-role portals &amp; REST APIs</li>
+              <li>TOTP MFA &amp; scrypt authentication</li>
+              <li>PostgreSQL / MySQL database design</li>
+              <li>CI/CD pipeline + Linux/Azure deploy</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Request Quote</a>
+          </article>
+
+          <article class="price-card reveal">
+            <span class="price-tier">Offensive Sec</span>
+            <h3>Security Audit &amp; Pentest</h3>
+            <div class="price-quote">Contact for Quote</div>
+            <ul class="price-list">
+              <li>OWASP Top 10 manual web testing</li>
+              <li>Auth, session &amp; API security review</li>
+              <li>Clear PoC &amp; severity report</li>
+              <li>Fix verification re-test included</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary">Request Quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Start a Project</span>
+          <h2 class="section-title">Let’s Build Something Secure</h2>
+          <p class="section-subtitle">
+            Need a POS system, business website, custom web app, or security audit? Send a message directly via email or WhatsApp.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel reveal">
+            <h3>Direct Channels</h3>
+            <p class="section-subtitle">Malabe / Kebithigollewa, Sri Lanka — available for local &amp; remote projects.</p>
+
+            <div class="contact-links">
+              <a href="mailto:sithumsanjana5433@gmail.com?subject=Project%20Quote%20Inquiry%20-%20SithumSec" class="contact-item">
+                <div>
+                  <strong>Email</strong>
+                  <span>sithumsanjana5433@gmail.com</span>
+                </div>
+                <span class="text-accent">→</span>
+              </a>
+
+              <a href="https://wa.me/94773161799?text=Hi%20Sithum%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20a%20project." target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div>
+                  <strong>WhatsApp / Phone</strong>
+                  <span>+94 77 316 1799</span>
+                </div>
+                <span class="text-accent">→</span>
+              </a>
+
+              <a href="https://github.com/sithum5433" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div>
+                  <strong>GitHub</strong>
+                  <span>github.com/sithum5433</span>
+                </div>
+                <span class="text-accent">→</span>
+              </a>
+
+              <a href="https://tryhackme.com/p/sithum404" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div>
+                  <strong>TryHackMe / Hack The Box</strong>
+                  <span>sithum404 / sithumsanjana</span>
+                </div>
+                <span class="text-accent">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-panel reveal">
+            <h3>Quick Quote Builder</h3>
+            <form class="form-grid" id="quote-form">
+              <div class="form-field">
+                <label for="q-name">Your Name</label>
+                <input type="text" id="q-name" name="name" required placeholder="e.g., Kasun Perera" autocomplete="name">
+              </div>
+
+              <div class="form-field">
+                <label for="q-service">What do you need?</label>
+                <select id="q-service" name="service">
+                  <option value="Custom POS System">Custom POS &amp; Inventory System</option>
+                  <option value="Business Website">High-Speed Business Website</option>
+                  <option value="Enterprise Web App">Custom Web Application</option>
+                  <option value="Security Audit / Pentest">Web App Pentest &amp; Security Audit</option>
+                  <option value="Hardened Deployment">Linux VPS / CI/CD Deployment</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="q-details">Project Details</label>
+                <textarea id="q-details" name="details" rows="4" required placeholder="Tell me briefly about your business, required features, and timeline..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Open Email with Quote Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#top" class="brand-link">
+          <img src="./assets/img/logo.svg" alt="" class="brand-mark" width="28" height="28">
+          <span>SithumSec</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#security">Security</a>
+          <a href="#projects">Projects</a>
+          <a href="#packages">Packages</a>
+          <a href="./.well-known/security.txt">security.txt</a>
+          <a href="https://github.com/sithum5433" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> SithumSec — Sithum Sanjana. All rights reserved.</span>
+        <span class="mono">Zero third-party trackers • Strict CSP enabled</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Contact: mailto:sithumsanjana5433@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, si
+Canonical: https://sithum5433.github.io/sithumsec-studio/.well-known/security.txt
+Policy: https://github.com/sithum5433/sithumsec-studio/blob/main/SECURITY.md
